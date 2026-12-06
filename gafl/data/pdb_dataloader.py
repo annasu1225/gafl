@@ -453,7 +453,7 @@ class PdbDataset(Dataset):
 
                 train_csv = self.csv.groupby('modeled_seq_len')
                 self.train_csv = train_csv.apply(lambda x: x.sample(frac=self.dataset_cfg.train_valid_test_split[0], replace=False, random_state=self.dataset_cfg.seed)).droplevel(0)
-                self.csv = self.csv.drop(train_csv.index)
+                self.csv = self.csv.drop(self.train_csv.index)
                 self.csv = self.csv.groupby('modeled_seq_len')
                 self.csv = self.csv.apply(lambda x: x.sample(frac=valid_frac, replace=False, random_state=self.dataset_cfg.seed)).droplevel(0)
                 self.csv = self.csv.sort_values('modeled_seq_len', ascending=False)
